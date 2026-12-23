@@ -35,7 +35,7 @@ h2 { text-wrap: balance; margin-bottom: 10px; font-size: 23px; line-height: 1.3;
 .forms li:last-child { border-bottom: 1px solid var(--rule); }
 .forms b { font-size: 16px; }
 pre { margin-top: 6px; overflow-x: auto; font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-pre em { border-radius: 1px; box-shadow: 0 0 0 2px #fff; background: #fff; font-style: normal; font-weight: 700; color: var(--blue); }
+pre em { box-shadow: 0 2px #fff, 0 -2px #fff; background: #fff; font-style: normal; font-weight: 700; color: var(--blue); }
 
 .steps { margin-top: 4px; }
 .steps div { padding: 13px 0; border-bottom: 1px solid var(--rule); }

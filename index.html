@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViewPack: Robust Execution of Package Queries with Imperative UDF Constraints</title>
+<meta name="description" content="ViewPack answers ordered package queries, such as trips and vehicle routes, whose constraints are Python functions.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ViewPack">
+<meta property="og:description" content="Robust Execution of Package Queries with Imperative UDF Constraints">
+<meta property="og:url" content="https://viewpack.github.io/">
+<meta property="og:image" content="https://viewpack.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#154f96">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/exo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=ecf3560d">
+</head>
+<body>
+
+<header>
+  <h1>ViewPack</h1>
+  <p class="title">Robust Execution of Package Queries with Imperative UDF Constraints</p>
+  <ul class="authors">
+    <li><b>Haoran Luo</b> <abbr title="The Hong Kong Polytechnic University">PolyU</abbr></li>
+    <li><b>Chen Jason Zhang</b> <abbr title="The Hong Kong Polytechnic University">PolyU</abbr></li>
+    <li><b>Yuanfeng Song</b> ByteDance</li>
+    <li><b>Qi Shao</b> <abbr title="University of Liverpool">Liverpool</abbr></li>
+    <li><b>Raymond Chi-Wing Wong</b> <abbr title="The Hong Kong University of Science and Technology">HKUST</abbr></li>
+  </ul>
+  <nav aria-label="Main">
+    <a href="#constraints">Constraints</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#citation">Citation</a>
+  </nav>
+  <ul class="links">
+    <li><b>Paper</b> coming soon</li>
+    <li><b>Code</b> coming soon</li>
+  </ul>
+</header>
+
+<main>
+  <p class="lead">ViewPack answers queries that select and order catalog tuples, such as trips and vehicle routes, under constraints written as Python functions.</p>
+
+  <section id="constraints">
+    <h2>One constraint, many forms</h2>
+    <p>People and language models write the same condition in different ways. ViewPack reads what each function computes, so all three forms of “no taxi in the city” lead to the same edit.</p>
+    <ul class="forms">
+      <li><b>Set</b><pre>S = set()
+for a in acts:
+  S.add(a.mode)
+ok = not {<em>'taxi'</em>} &amp; S</pre></li>
+      <li><b>Loop with flag</b><pre>ok = True
+for a in acts:
+  m = a.mode
+  if m == <em>'taxi'</em>:
+    ok = False</pre></li>
+      <li><b>Nested loops</b><pre>ok = True
+for d in days:
+  for a in d:
+    if a.mode == <em>'taxi'</em>:
+      ok = False</pre></li>
+    </ul>
+  </section>
+
+  <section id="method">
+    <h2>Method</h2>
+    <dl class="steps">
+      <div><dt>Dataflow analysis</dt><dd>Finds the constants and comparisons of each function, whatever its loops, flags, and statement order.</dd></div>
+      <div><dt>Branch distance</dt><dd>Measures how far a failed constraint is from passing, and ranks the candidate edits by it.</dd></div>
+      <div><dt>Partitioned maintenance</dt><dd>Recomputes only the days that an edit affects, and agrees exactly with the Python interpreter.</dd></div>
+      <div><dt>Compound moves</dt><dd>Edit several days at once when no single edit helps.</dd></div>
+    </dl>
+  </section>
+
+  <section id="results">
+    <h2>Rewritten constraints</h2>
+    <p>Queries solved within 180 s (%), on 400 held-out ChinaTravel queries.</p>
+    <table>
+      <thead><tr><th></th><th scope="col">Original</th><th scope="col">Gemma rewrites</th><th scope="col">Qwen rewrites</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">CP-SAT</th><td>99.25</td><td>0.75</td><td>0.50</td></tr>
+        <tr><th scope="row">SyntaxBound</th><td>99.41</td><td>99.14</td><td>96.93</td></tr>
+        <tr class="ours"><th scope="row">ViewPack</th><td>99.61</td><td>99.64</td><td>99.61</td></tr>
+      </tbody>
+    </table>
+    <p class="note">SyntaxBound is our local-search baseline that matches source text. When a language model converts the rewrites for CP-SAT, it solves 99.4% of 320 further requests and takes 2.3 to 3.2 times as long as ViewPack, without counting the conversion.</p>
+  </section>
+
+  <section>
+    <h2>From request to plan</h2>
+    <p>Final pass rate (%) on the standard ChinaTravel splits, starting from the user’s own words.</p>
+    <table>
+      <thead><tr><th></th><th scope="col">Easy</th><th scope="col">Medium</th><th scope="col">Human</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">NeSy Planning</th><td>61.67</td><td>66.00</td><td>41.56</td></tr>
+        <tr><th scope="row">Behavior Forest</th><td>84.95</td><td>77.82</td><td>68.84</td></tr>
+        <tr class="ours"><th scope="row">ViewPack</th><td>98.78</td><td>92.22</td><td>87.66</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Claude Opus 5.5 translates each request into constraints. Half of the 154 Human requests were used in development; on the other half ViewPack reaches 82.3%.</p>
+  </section>
+
+  <section>
+    <h2>Scale and other domains</h2>
+    <dl class="steps">
+      <div><dt>2.2 million tuples</dt><dd>All 40 rare-tuple queries solved, at a median of at most 1.9 s.</dd></div>
+      <div><dt>30-day trips</dt><dd>94.2% solved, against 27.5% without compound moves.</dd></div>
+      <div><dt>Routing and scheduling</dt><dd>The same 12 constraint modules run unchanged on vehicle routing and job scheduling.</dd></div>
+    </dl>
+  </section>
+
+  <section id="citation">
+    <h2>Citation</h2>
+    <pre class="cite">@misc{luo2026viewpack,
+  title  = {ViewPack: Robust Execution of Package Queries with Imperative UDF Constraints},
+  author = {Luo, Haoran and Zhang, Chen Jason and Song, Yuanfeng and Shao, Qi and Wong, Raymond Chi-Wing},
+  year   = {2026},
+  url    = {https://viewpack.github.io}
+}</pre>
+  </section>
+</main>
+
+</body>
+</html>

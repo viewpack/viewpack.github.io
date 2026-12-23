@@ -14,100 +14,97 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/exo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=d268610b">
+<link rel="stylesheet" href="style.css?v=4e2fe4e5">
 </head>
 <body>
 
 <header>
-  <h1><span>ViewPack</span> Robust Execution of Package Queries with Imperative UDF Constraints</h1>
-  <p class="authors"><span>Haoran&nbsp;Luo<sup>1</sup>,</span> <span>Chen&nbsp;Jason&nbsp;Zhang<sup>1</sup>,</span> <span>Yuanfeng&nbsp;Song<sup>2</sup>,</span> <span>Qi&nbsp;Shao<sup>3</sup>,</span> <span>Raymond&nbsp;Chi-Wing&nbsp;Wong<sup>4</sup></span></p>
-  <ul class="affil">
-    <li><sup>1</sup>The Hong Kong Polytechnic University</li>
-    <li><sup>2</sup>ByteDance</li>
-    <li><sup>3</sup>University of Liverpool</li>
-    <li><sup>4</sup>The Hong Kong University of Science and Technology</li>
-  </ul>
-  <p class="links"><span class="btn">Paper</span> <span class="btn">Code</span> Coming soon</p>
-  <nav aria-label="Main">
-    <a href="#constraints">Constraints</a>
-    <a href="#method">Method</a>
-    <a href="#results">Results</a>
-    <a href="#citation">Citation</a>
-  </nav>
+  <h1><b>ViewPack</b>: Robust Execution of Package Queries with Imperative UDF Constraints</h1>
+  <p class="authors"><span>Haoran Luo<sup>1</sup>,</span> <span>Chen Jason Zhang<sup>1</sup>,</span> <span>Yuanfeng Song<sup>2</sup>,</span> <span>Qi Shao<sup>3</sup>,</span> <span>Raymond Chi-Wing Wong<sup>4</sup></span></p>
+  <p class="affil"><span><sup>1</sup>The Hong Kong Polytechnic University</span> <span><sup>2</sup>ByteDance</span> <span><sup>3</sup>University of Liverpool</span> <span><sup>4</sup>The Hong Kong University of Science and Technology</span></p>
+  <p class="links"><span class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-6a3 3 0 0 0-3 1.5A3 3 0 0 0 9 4H3v15h6a2 2 0 0 1 2 2h2a2 2 0 0 1 2-2h6V4zM11 18.3a4 4 0 0 0-2-.5H5V6h4a2 2 0 0 1 2 2v10.3zm8-.5h-4a4 4 0 0 0-2 .5V8a2 2 0 0 1 2-2h4v11.8z"/></svg>Paper</span><span class="btn dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code</span></p>
+  <p class="soon">Coming soon</p>
 </header>
 
 <main>
-  <p class="lead">ViewPack answers queries that select and order catalog tuples, such as trips and vehicle routes, under constraints written as Python functions.</p>
-
-  <section id="constraints">
-    <h2>One constraint, many forms</h2>
-    <p>People and language models write the same condition in different ways. ViewPack reads what each function computes, so all three forms of “no taxi in the city” lead to the same edit.</p>
-    <ul class="forms">
-      <li><b>Set</b><pre>S = set()
-for a in acts:
-  S.add(a.mode)
-ok = not {<em>'taxi'</em>} &amp; S</pre></li>
-      <li><b>Loop with flag</b><pre>ok = True
-for a in acts:
-  m = a.mode
-  if m == <em>'taxi'</em>:
-    ok = False</pre></li>
-      <li><b>Nested loops</b><pre>ok = True
-for d in days:
-  for a in d:
-    if a.mode == <em>'taxi'</em>:
-      ok = False</pre></li>
+  <section>
+    <p class="lead">ViewPack answers queries that select and order catalog tuples, such as trips and vehicle routes, under constraints written as Python functions.</p>
+    <figure>
+      <div class="card">
+        <img class="wide" src="img/method.svg" width="505" height="183" alt="ViewPack on the request “No taxi in the city”: two different Python functions give the same edit hint, repair rounds replace the taxi with walking and metro, and the final plan passes all checks.">
+        <div class="split method" aria-hidden="true"><span class="pane" style="--w:93.4;--x:0;--full:505;--h:182.9"><img src="img/method.svg" alt="" loading="lazy"></span><span class="pane" style="--w:95;--x:111.4;--full:505;--h:182.9"><img src="img/method.svg" alt="" loading="lazy"></span><span class="pane" style="--w:184;--x:224.4;--full:505;--h:182.9"><img src="img/method.svg" alt="" loading="lazy"></span><span class="pane" style="--w:78.6;--x:426;--full:505;--h:182.9"><img src="img/method.svg" alt="" loading="lazy"></span></div>
+      </div>
+      <figcaption>One request, written as two different Python functions. ViewPack reads what each function computes and gets the same edit hint from both.</figcaption>
+    </figure>
+    <ul class="points four">
+      <li><h3>Dataflow Analysis</h3>Finds the constants and comparisons of each function, whatever its loops, flags, and statement order.</li>
+      <li><h3>Branch Distance</h3>Measures how far a failed constraint is from passing, and ranks the candidate edits by it.</li>
+      <li><h3>Partitioned Maintenance</h3>Recomputes only the days that an edit affects, and agrees exactly with the Python interpreter.</li>
+      <li><h3>Compound Moves</h3>Edit several days at once when no single edit helps.</li>
     </ul>
   </section>
 
-  <section id="method">
-    <h2>Method</h2>
-    <dl class="steps">
-      <div><dt>Dataflow analysis</dt><dd>Finds the constants and comparisons of each function, whatever its loops, flags, and statement order.</dd></div>
-      <div><dt>Branch distance</dt><dd>Measures how far a failed constraint is from passing, and ranks the candidate edits by it.</dd></div>
-      <div><dt>Partitioned maintenance</dt><dd>Recomputes only the days that an edit affects, and agrees exactly with the Python interpreter.</dd></div>
-      <div><dt>Compound moves</dt><dd>Edit several days at once when no single edit helps.</dd></div>
-    </dl>
-  </section>
-
-  <section id="results">
-    <h2>Rewritten constraints</h2>
-    <p>Queries solved within 180 s (%), on 400 held-out ChinaTravel queries.</p>
-    <table>
-      <thead><tr><th></th><th scope="col">Original</th><th scope="col">Gemma rewrites</th><th scope="col">Qwen rewrites</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">CP-SAT</th><td>99.25</td><td>0.75</td><td>0.50</td></tr>
-        <tr><th scope="row">SyntaxBound</th><td>99.41</td><td>99.14</td><td>96.93</td></tr>
-        <tr class="ours"><th scope="row">ViewPack</th><td>99.61</td><td>99.64</td><td>99.61</td></tr>
-      </tbody>
-    </table>
-    <p class="note">SyntaxBound is our local-search baseline that matches source text. When a language model converts the rewrites for CP-SAT, it solves 99.4% of 320 further requests and takes 2.3 to 3.2 times as long as ViewPack, without counting the conversion.</p>
+  <section>
+    <h2>Results</h2>
+    <div class="pair">
+      <div>
+        <div class="card chart">
+          <h3>Rewritten Constraints</h3>
+          <p class="sub">Queries solved within 180 s (%), 400 held-out ChinaTravel queries</p>
+        <div class="group"><h4>Original</h4>
+          <p class="row ours"><span>ViewPack</span><i><b style="width:99.61%"></b></i><span>99.61</span></p>
+          <p class="row"><span>SyntaxBound</span><i><b style="width:99.41%"></b></i><span>99.41</span></p>
+          <p class="row"><span>CP-SAT</span><i><b style="width:99.25%"></b></i><span>99.25</span></p></div>
+        <div class="group"><h4>Gemma Rewrites</h4>
+          <p class="row ours"><span>ViewPack</span><i><b style="width:99.64%"></b></i><span>99.64</span></p>
+          <p class="row"><span>SyntaxBound</span><i><b style="width:99.14%"></b></i><span>99.14</span></p>
+          <p class="row"><span>CP-SAT</span><i><b style="width:0.75%"></b></i><span>0.75</span></p></div>
+        <div class="group"><h4>Qwen Rewrites</h4>
+          <p class="row ours"><span>ViewPack</span><i><b style="width:99.61%"></b></i><span>99.61</span></p>
+          <p class="row"><span>SyntaxBound</span><i><b style="width:96.93%"></b></i><span>96.93</span></p>
+          <p class="row"><span>CP-SAT</span><i><b style="width:0.5%"></b></i><span>0.50</span></p></div>
+        </div>
+        <p class="note">SyntaxBound is our local-search baseline that matches source text. When a language model converts the rewrites for CP-SAT, it solves 99.4% of 320 further requests and takes 2.3 to 3.2 times as long as ViewPack, without counting the conversion.</p>
+      </div>
+      <div>
+        <div class="card chart">
+          <h3>From Request to Plan</h3>
+          <p class="sub">Final pass rate (%), standard ChinaTravel splits</p>
+        <div class="group"><h4>Easy</h4>
+          <p class="row ours"><span>ViewPack</span><i><b style="width:98.78%"></b></i><span>98.78</span></p>
+          <p class="row"><span>Behavior Forest</span><i><b style="width:84.95%"></b></i><span>84.95</span></p>
+          <p class="row"><span>NeSy Planning</span><i><b style="width:61.67%"></b></i><span>61.67</span></p></div>
+        <div class="group"><h4>Medium</h4>
+          <p class="row ours"><span>ViewPack</span><i><b style="width:92.22%"></b></i><span>92.22</span></p>
+          <p class="row"><span>Behavior Forest</span><i><b style="width:77.82%"></b></i><span>77.82</span></p>
+          <p class="row"><span>NeSy Planning</span><i><b style="width:66.0%"></b></i><span>66.00</span></p></div>
+        <div class="group"><h4>Human</h4>
+          <p class="row ours"><span>ViewPack</span><i><b style="width:87.66%"></b></i><span>87.66</span></p>
+          <p class="row"><span>Behavior Forest</span><i><b style="width:68.84%"></b></i><span>68.84</span></p>
+          <p class="row"><span>NeSy Planning</span><i><b style="width:41.56%"></b></i><span>41.56</span></p></div>
+        </div>
+        <p class="note">Baselines as in the Behavior Forest paper, ViewPack over three seeds, with Claude Opus 5.5 translating each request into constraints. Half of the 154 Human requests were used in development; on the other half ViewPack reaches 82.3%.</p>
+      </div>
+    </div>
   </section>
 
   <section>
-    <h2>From request to plan</h2>
-    <p>Final pass rate (%) on the standard ChinaTravel splits, starting from the user’s own words.</p>
-    <table>
-      <thead><tr><th></th><th scope="col">Easy</th><th scope="col">Medium</th><th scope="col">Human</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">NeSy Planning</th><td>61.67</td><td>66.00</td><td>41.56</td></tr>
-        <tr><th scope="row">Behavior Forest</th><td>84.95</td><td>77.82</td><td>68.84</td></tr>
-        <tr class="ours"><th scope="row">ViewPack</th><td>98.78</td><td>92.22</td><td>87.66</td></tr>
-      </tbody>
-    </table>
-    <p class="note">Claude Opus 5.5 translates each request into constraints. Half of the 154 Human requests were used in development; on the other half ViewPack reaches 82.3%.</p>
+    <h2>Scale and Other Domains</h2>
+    <figure>
+      <div class="card">
+        <img class="wide" src="img/scaling.svg" width="503" height="120" loading="lazy" alt="Three plots: median time against catalog size, solve rate on rare-tuple queries against catalog size, and solve rate against trip length, for ViewPack and its baselines.">
+        <div class="split" aria-hidden="true"><span class="pane" style="--w:166;--x:0;--full:502.6;--h:120"><img src="img/scaling.svg" alt="" loading="lazy"></span><span class="pane" style="--w:166;--x:166.6;--full:502.6;--h:120"><img src="img/scaling.svg" alt="" loading="lazy"></span><span class="pane" style="--w:169;--x:333.6;--full:502.6;--h:120"><img src="img/scaling.svg" alt="" loading="lazy"></span></div>
+      </div>
+      <figcaption>(a) Median time on 160 development queries. (b, c) Solve rate over 3 seeds on 40 rare-tuple queries and on 40 longer trips. Legends omit repeated lines.</figcaption>
+    </figure>
+    <ul class="points three">
+      <li><h3>2.2 Million Tuples</h3>All 40 rare-tuple queries solved, at a median of at most 1.9 s.</li>
+      <li><h3>30-Day Trips</h3>94.2% solved, against 27.5% without compound moves.</li>
+      <li><h3>Routing and Scheduling</h3>The same 12 constraint modules run unchanged on vehicle routing and job scheduling.</li>
+    </ul>
   </section>
 
   <section>
-    <h2>Scale and other domains</h2>
-    <dl class="steps">
-      <div><dt>2.2 million tuples</dt><dd>All 40 rare-tuple queries solved, at a median of at most 1.9 s.</dd></div>
-      <div><dt>30-day trips</dt><dd>94.2% solved, against 27.5% without compound moves.</dd></div>
-      <div><dt>Routing and scheduling</dt><dd>The same 12 constraint modules run unchanged on vehicle routing and job scheduling.</dd></div>
-    </dl>
-  </section>
-
-  <section id="citation">
     <h2>Citation</h2>
     <pre class="cite">@misc{luo2026viewpack,
   title  = {ViewPack: Robust Execution of Package Queries with Imperative UDF Constraints},

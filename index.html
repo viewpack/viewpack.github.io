@@ -14,11 +14,13 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/exo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4e2fe4e5">
+<link rel="stylesheet" href="style.css?v=945ecad6">
 </head>
 <body>
 
-<header>
+<nav aria-label="Sections"><a href="#top"><b>ViewPack</b></a><a href="#examples">Examples</a><a href="#results">Results</a><a href="#scale">Scale</a><a href="#citation">Citation</a></nav>
+
+<header id="top">
   <h1><b>ViewPack</b>: Robust Execution of Package Queries with Imperative UDF Constraints</h1>
   <p class="authors"><span>Haoran Luo<sup>1</sup>,</span> <span>Chen Jason Zhang<sup>1</sup>,</span> <span>Yuanfeng Song<sup>2</sup>,</span> <span>Qi Shao<sup>3</sup>,</span> <span>Raymond Chi-Wing Wong<sup>4</sup></span></p>
   <p class="affil"><span><sup>1</sup>The Hong Kong Polytechnic University</span> <span><sup>2</sup>ByteDance</span> <span><sup>3</sup>University of Liverpool</span> <span><sup>4</sup>The Hong Kong University of Science and Technology</span></p>
@@ -26,94 +28,104 @@
   <p class="soon">Coming soon</p>
 </header>
 
-<main>
-  <section>
-    <p class="lead">ViewPack answers queries that select and order catalog tuples, such as trips and vehicle routes, under constraints written as Python functions.</p>
-    <figure>
-      <div class="card">
-        <img class="wide" src="img/method.svg" width="505" height="183" alt="ViewPack on the request “No taxi in the city”: two different Python functions give the same edit hint, repair rounds replace the taxi with walking and metro, and the final plan passes all checks.">
-        <div class="split method" aria-hidden="true"><span class="pane" style="--w:93.4;--x:0;--full:505;--h:182.9"><img src="img/method.svg" alt="" loading="lazy"></span><span class="pane" style="--w:95;--x:111.4;--full:505;--h:182.9"><img src="img/method.svg" alt="" loading="lazy"></span><span class="pane" style="--w:184;--x:224.4;--full:505;--h:182.9"><img src="img/method.svg" alt="" loading="lazy"></span><span class="pane" style="--w:78.6;--x:426;--full:505;--h:182.9"><img src="img/method.svg" alt="" loading="lazy"></span></div>
-      </div>
-      <figcaption>One request, written as two different Python functions. ViewPack reads what each function computes and gets the same edit hint from both.</figcaption>
-    </figure>
-    <ul class="points four">
-      <li><h3>Dataflow Analysis</h3>Finds the constants and comparisons of each function, whatever its loops, flags, and statement order.</li>
-      <li><h3>Branch Distance</h3>Measures how far a failed constraint is from passing, and ranks the candidate edits by it.</li>
-      <li><h3>Partitioned Maintenance</h3>Recomputes only the days that an edit affects, and agrees exactly with the Python interpreter.</li>
-      <li><h3>Compound Moves</h3>Edit several days at once when no single edit helps.</li>
-    </ul>
-  </section>
+<section>
+  <p class="lead">ViewPack answers queries that select and order catalog tuples, such as trips and vehicle routes, under constraints written as Python functions.</p>
+  <figure>
+    <picture class="card">
+      <source media="(max-width: 639px)" srcset="img/method-phone.svg" width="205" height="493">
+      <img src="img/method.svg" width="505" height="183" alt="ViewPack on the request “No taxi in the city”: two different Python functions give the same edit hint, repair rounds replace the taxi with walking and metro, and the final plan passes all checks.">
+    </picture>
+    <figcaption>One request, written as two different Python functions. ViewPack reads what each function computes and gets the same edit hint from both.</figcaption>
+  </figure>
+  <ul class="points">
+    <li><h3>Dataflow Analysis</h3>Finds the constants and comparisons of each function, whatever its loops, flags, and statement order.</li>
+    <li><h3>Branch Distance</h3>Measures how far a failed constraint is from passing, and ranks the candidate edits by it.</li>
+    <li><h3>Partitioned Maintenance</h3>Recomputes only the days that an edit affects, and agrees exactly with the Python interpreter.</li>
+    <li><h3>Compound Moves</h3>Edit several days at once when no single edit helps.</li>
+  </ul>
+</section>
 
-  <section>
-    <h2>Results</h2>
-    <div class="pair">
-      <div>
-        <div class="card chart">
-          <h3>Rewritten Constraints</h3>
-          <p class="sub">Queries solved within 180 s (%), 400 held-out ChinaTravel queries</p>
-        <div class="group"><h4>Original</h4>
-          <p class="row ours"><span>ViewPack</span><i><b style="width:99.61%"></b></i><span>99.61</span></p>
-          <p class="row"><span>SyntaxBound</span><i><b style="width:99.41%"></b></i><span>99.41</span></p>
-          <p class="row"><span>CP-SAT</span><i><b style="width:99.25%"></b></i><span>99.25</span></p></div>
-        <div class="group"><h4>Gemma Rewrites</h4>
-          <p class="row ours"><span>ViewPack</span><i><b style="width:99.64%"></b></i><span>99.64</span></p>
-          <p class="row"><span>SyntaxBound</span><i><b style="width:99.14%"></b></i><span>99.14</span></p>
-          <p class="row"><span>CP-SAT</span><i><b style="width:0.75%"></b></i><span>0.75</span></p></div>
-        <div class="group"><h4>Qwen Rewrites</h4>
-          <p class="row ours"><span>ViewPack</span><i><b style="width:99.61%"></b></i><span>99.61</span></p>
-          <p class="row"><span>SyntaxBound</span><i><b style="width:96.93%"></b></i><span>96.93</span></p>
-          <p class="row"><span>CP-SAT</span><i><b style="width:0.5%"></b></i><span>0.50</span></p></div>
-        </div>
-        <p class="note">SyntaxBound is our local-search baseline that matches source text. When a language model converts the rewrites for CP-SAT, it solves 99.4% of 320 further requests and takes 2.3 to 3.2 times as long as ViewPack, without counting the conversion.</p>
-      </div>
-      <div>
-        <div class="card chart">
-          <h3>From Request to Plan</h3>
-          <p class="sub">Final pass rate (%), standard ChinaTravel splits</p>
-        <div class="group"><h4>Easy</h4>
-          <p class="row ours"><span>ViewPack</span><i><b style="width:98.78%"></b></i><span>98.78</span></p>
-          <p class="row"><span>Behavior Forest</span><i><b style="width:84.95%"></b></i><span>84.95</span></p>
-          <p class="row"><span>NeSy Planning</span><i><b style="width:61.67%"></b></i><span>61.67</span></p></div>
-        <div class="group"><h4>Medium</h4>
-          <p class="row ours"><span>ViewPack</span><i><b style="width:92.22%"></b></i><span>92.22</span></p>
-          <p class="row"><span>Behavior Forest</span><i><b style="width:77.82%"></b></i><span>77.82</span></p>
-          <p class="row"><span>NeSy Planning</span><i><b style="width:66.0%"></b></i><span>66.00</span></p></div>
-        <div class="group"><h4>Human</h4>
-          <p class="row ours"><span>ViewPack</span><i><b style="width:87.66%"></b></i><span>87.66</span></p>
-          <p class="row"><span>Behavior Forest</span><i><b style="width:68.84%"></b></i><span>68.84</span></p>
-          <p class="row"><span>NeSy Planning</span><i><b style="width:41.56%"></b></i><span>41.56</span></p></div>
-        </div>
-        <p class="note">Baselines as in the Behavior Forest paper, ViewPack over three seeds, with Claude Opus 5.5 translating each request into constraints. Half of the 154 Human requests were used in development; on the other half ViewPack reaches 82.3%.</p>
-      </div>
+<div class="band"><section id="examples">
+  <h2>Examples</h2>
+  <p class="intro">Two plans from the held-out tests. Each one passes every check.</p>
+  <div class="pair wide">
+    <article class="card">
+      <h3>Nanjing to Shanghai, 2 Days, 3 Travelers</h3>
+      <p class="sub">ChinaTravel request, solved in 3.9 s</p>
+      <div class="days"><div><h4>Day 1</h4><ol class="day"><li class="go"><time>07:20</time><div><b>Train Z195 to Shanghai</b><span>404 CNY</span></div></li><li class="see"><time>10:30</time><div><b>Cloudrise Art Museum</b><span>Free</span></div></li><li class="see"><time>12:00</time><div><b>Lujiazui Skywalk</b><span>Free</span></div></li><li class="see"><time>12:43</time><div><b>Eaglewood Pavilion</b><span>Free</span></div></li><li class="eat"><time>13:59</time><div><b>Shunchang Renshou Stuffed Egg</b><span>Lunch, 54 CNY</span></div></li><li class="see"><time>15:50</time><div><b>Duolun Road Cultural Celebrities Street</b><span>Free</span></div></li><li class="eat"><time>17:47</time><div><b>Four Springs Restaurant</b><span>Dinner, 99 CNY</span></div></li><li class="stay"><time>19:13</time><div><b>Waiting Hotel</b><span>Hotel, 1035 CNY</span></div></li></ol></div><div><h4>Day 2</h4><ol class="day"><li class="see"><time>08:42</time><div><b>Shanghai Fish</b><span>Free</span></div></li><li class="see"><time>10:37</time><div><b>Jing'an Sculpture Park</b><span>Free</span></div></li><li class="eat"><time>12:15</time><div><b>Invite Fruit</b><span>Lunch, 201 CNY</span></div></li><li class="see"><time>13:42</time><div><b>Venice Town</b><span>Free</span></div></li><li class="go"><time>18:09</time><div><b>Train K666 to Nanjing</b><span>324 CNY</span></div></li></ol></div><ul class="req"><li><span>Cloudrise Art Museum before Four Springs Restaurant</span></li><li><span>Shunchang Renshou Stuffed Egg before Duolun Road</span></li><li><span>At least 7 free attractions</span><b>7</b></li><li><span>Day 1 within 3001 CNY</span><b>1646</b></li><li><span>Whole trip within 3558 CNY</span><b>2338</b></li><li><span>Shanghai Stadium on day 1, or only one hotel</span></li><li><span>No Nanxing Garden, no Huangpu River Cruise</span></li></ul></div>
+    </article>
+    <article class="card">
+      <h3>Three Delivery Routes, 100 Customers</h3>
+      <p class="sub">Routing query on Solomon C206, solved in 0.04 s</p>
+      <svg class="map" viewBox="0 0 454 388" role="img" aria-label="Map of three vehicle routes that start and end at one depot and serve 100 customers"><path d="M200.0 180.0L156.0 180.0L147.2 171.2L134.0 180.0L125.2 171.2L112.0 158.0L112.0 180.0L94.4 215.2L68.0 224.0L59.2 224.0L68.0 246.0L46.0 246.0L32.8 224.0L24.0 224.0L24.0 202.0L46.0 202.0L59.2 202.0L41.6 158.0L59.2 127.2L85.6 109.6L90.0 70.0L90.0 48.0L112.0 26.0L120.8 26.0L134.0 26.0L112.0 48.0L103.2 70.0L120.8 70.0L120.8 109.6L147.2 92.0L178.0 96.4L178.0 109.6L173.6 136.0L156.0 153.6Z" fill="none" stroke="#154f96" stroke-width="2" stroke-linejoin="round"/><circle cx="156.0" cy="180.0" r="3.6" fill="#154f96"/><circle cx="147.2" cy="171.2" r="3.6" fill="#154f96"/><circle cx="134.0" cy="180.0" r="3.6" fill="#154f96"/><circle cx="125.2" cy="171.2" r="3.6" fill="#154f96"/><circle cx="112.0" cy="158.0" r="3.6" fill="#154f96"/><circle cx="112.0" cy="180.0" r="3.6" fill="#154f96"/><circle cx="94.4" cy="215.2" r="3.6" fill="#154f96"/><circle cx="68.0" cy="224.0" r="3.6" fill="#154f96"/><circle cx="59.2" cy="224.0" r="3.6" fill="#154f96"/><circle cx="68.0" cy="246.0" r="3.6" fill="#154f96"/><circle cx="46.0" cy="246.0" r="3.6" fill="#154f96"/><circle cx="32.8" cy="224.0" r="3.6" fill="#154f96"/><circle cx="24.0" cy="224.0" r="3.6" fill="#154f96"/><circle cx="24.0" cy="202.0" r="3.6" fill="#154f96"/><circle cx="46.0" cy="202.0" r="3.6" fill="#154f96"/><circle cx="59.2" cy="202.0" r="3.6" fill="#154f96"/><circle cx="41.6" cy="158.0" r="3.6" fill="#154f96"/><circle cx="59.2" cy="127.2" r="3.6" fill="#154f96"/><circle cx="85.6" cy="109.6" r="3.6" fill="#154f96"/><circle cx="90.0" cy="70.0" r="3.6" fill="#154f96"/><circle cx="90.0" cy="48.0" r="3.6" fill="#154f96"/><circle cx="112.0" cy="26.0" r="3.6" fill="#154f96"/><circle cx="120.8" cy="26.0" r="3.6" fill="#154f96"/><circle cx="134.0" cy="26.0" r="3.6" fill="#154f96"/><circle cx="112.0" cy="48.0" r="3.6" fill="#154f96"/><circle cx="103.2" cy="70.0" r="3.6" fill="#154f96"/><circle cx="120.8" cy="70.0" r="3.6" fill="#154f96"/><circle cx="120.8" cy="109.6" r="3.6" fill="#154f96"/><circle cx="147.2" cy="92.0" r="3.6" fill="#154f96"/><circle cx="178.0" cy="96.4" r="3.6" fill="#154f96"/><circle cx="178.0" cy="109.6" r="3.6" fill="#154f96"/><circle cx="173.6" cy="136.0" r="3.6" fill="#154f96"/><circle cx="156.0" cy="153.6" r="3.6" fill="#154f96"/><path d="M200.0 180.0L230.8 224.0L244.0 224.0L244.0 246.0L257.2 246.0L257.2 268.0L244.0 268.0L235.2 268.0L230.8 246.0L222.0 246.0L208.8 268.0L217.6 290.0L235.2 312.0L208.8 334.0L208.8 356.0L217.6 378.0L200.0 378.0L191.2 378.0L178.0 378.0L191.2 356.0L191.2 334.0L182.4 320.8L164.8 312.0L173.6 290.0L156.0 268.0L134.0 268.0L138.4 259.2L134.0 246.0L156.0 246.0L169.2 259.2L178.0 259.2L169.2 246.0L182.4 224.0Z" fill="none" stroke="#d8644a" stroke-width="2" stroke-linejoin="round"/><circle cx="230.8" cy="224.0" r="3.6" fill="#d8644a"/><circle cx="244.0" cy="224.0" r="3.6" fill="#d8644a"/><circle cx="244.0" cy="246.0" r="3.6" fill="#d8644a"/><circle cx="257.2" cy="246.0" r="3.6" fill="#d8644a"/><circle cx="257.2" cy="268.0" r="3.6" fill="#d8644a"/><circle cx="244.0" cy="268.0" r="3.6" fill="#d8644a"/><circle cx="235.2" cy="268.0" r="3.6" fill="#d8644a"/><circle cx="230.8" cy="246.0" r="3.6" fill="#d8644a"/><circle cx="222.0" cy="246.0" r="3.6" fill="#d8644a"/><circle cx="208.8" cy="268.0" r="3.6" fill="#d8644a"/><circle cx="217.6" cy="290.0" r="3.6" fill="#d8644a"/><circle cx="235.2" cy="312.0" r="3.6" fill="#d8644a"/><circle cx="208.8" cy="334.0" r="3.6" fill="#d8644a"/><circle cx="208.8" cy="356.0" r="3.6" fill="#d8644a"/><circle cx="217.6" cy="378.0" r="3.6" fill="#d8644a"/><circle cx="200.0" cy="378.0" r="3.6" fill="#d8644a"/><circle cx="191.2" cy="378.0" r="3.6" fill="#d8644a"/><circle cx="178.0" cy="378.0" r="3.6" fill="#d8644a"/><circle cx="191.2" cy="356.0" r="3.6" fill="#d8644a"/><circle cx="191.2" cy="334.0" r="3.6" fill="#d8644a"/><circle cx="182.4" cy="320.8" r="3.6" fill="#d8644a"/><circle cx="164.8" cy="312.0" r="3.6" fill="#d8644a"/><circle cx="173.6" cy="290.0" r="3.6" fill="#d8644a"/><circle cx="156.0" cy="268.0" r="3.6" fill="#d8644a"/><circle cx="134.0" cy="268.0" r="3.6" fill="#d8644a"/><circle cx="138.4" cy="259.2" r="3.6" fill="#d8644a"/><circle cx="134.0" cy="246.0" r="3.6" fill="#d8644a"/><circle cx="156.0" cy="246.0" r="3.6" fill="#d8644a"/><circle cx="169.2" cy="259.2" r="3.6" fill="#d8644a"/><circle cx="178.0" cy="259.2" r="3.6" fill="#d8644a"/><circle cx="169.2" cy="246.0" r="3.6" fill="#d8644a"/><circle cx="182.4" cy="224.0" r="3.6" fill="#d8644a"/><path d="M200.0 180.0L208.8 144.8L208.8 114.0L222.0 114.0L222.0 92.0L252.8 70.0L266.0 48.0L266.0 26.0L288.0 26.0L318.8 26.0L310.0 39.2L296.8 48.0L279.2 70.0L279.2 92.0L296.8 96.4L288.0 109.6L270.4 118.4L288.0 136.0L310.0 136.0L314.4 158.0L332.0 144.8L340.8 158.0L354.0 158.0L402.4 197.6L420.0 246.0L442.0 246.0L442.0 268.0L428.8 268.0L398.0 290.0L406.8 268.0L398.0 246.0L367.2 224.0L340.8 202.0L296.8 224.0L305.6 197.6L288.0 158.0Z" fill="none" stroke="#3f9277" stroke-width="2" stroke-linejoin="round"/><circle cx="208.8" cy="144.8" r="3.6" fill="#3f9277"/><circle cx="208.8" cy="114.0" r="3.6" fill="#3f9277"/><circle cx="222.0" cy="114.0" r="3.6" fill="#3f9277"/><circle cx="222.0" cy="92.0" r="3.6" fill="#3f9277"/><circle cx="252.8" cy="70.0" r="3.6" fill="#3f9277"/><circle cx="266.0" cy="48.0" r="3.6" fill="#3f9277"/><circle cx="266.0" cy="26.0" r="3.6" fill="#3f9277"/><circle cx="288.0" cy="26.0" r="3.6" fill="#3f9277"/><circle cx="318.8" cy="26.0" r="3.6" fill="#3f9277"/><circle cx="310.0" cy="39.2" r="3.6" fill="#3f9277"/><circle cx="296.8" cy="48.0" r="3.6" fill="#3f9277"/><circle cx="279.2" cy="70.0" r="3.6" fill="#3f9277"/><circle cx="279.2" cy="92.0" r="3.6" fill="#3f9277"/><circle cx="296.8" cy="96.4" r="3.6" fill="#3f9277"/><circle cx="288.0" cy="109.6" r="3.6" fill="#3f9277"/><circle cx="270.4" cy="118.4" r="3.6" fill="#3f9277"/><circle cx="288.0" cy="136.0" r="3.6" fill="#3f9277"/><circle cx="310.0" cy="136.0" r="3.6" fill="#3f9277"/><circle cx="314.4" cy="158.0" r="3.6" fill="#3f9277"/><circle cx="332.0" cy="144.8" r="3.6" fill="#3f9277"/><circle cx="340.8" cy="158.0" r="3.6" fill="#3f9277"/><circle cx="354.0" cy="158.0" r="3.6" fill="#3f9277"/><circle cx="402.4" cy="197.6" r="3.6" fill="#3f9277"/><circle cx="420.0" cy="246.0" r="3.6" fill="#3f9277"/><circle cx="442.0" cy="246.0" r="3.6" fill="#3f9277"/><circle cx="442.0" cy="268.0" r="3.6" fill="#3f9277"/><circle cx="428.8" cy="268.0" r="3.6" fill="#3f9277"/><circle cx="398.0" cy="290.0" r="3.6" fill="#3f9277"/><circle cx="406.8" cy="268.0" r="3.6" fill="#3f9277"/><circle cx="398.0" cy="246.0" r="3.6" fill="#3f9277"/><circle cx="367.2" cy="224.0" r="3.6" fill="#3f9277"/><circle cx="340.8" cy="202.0" r="3.6" fill="#3f9277"/><circle cx="296.8" cy="224.0" r="3.6" fill="#3f9277"/><circle cx="305.6" cy="197.6" r="3.6" fill="#3f9277"/><circle cx="288.0" cy="158.0" r="3.6" fill="#3f9277"/><circle cx="120.8" cy="70.0" r="6" fill="#fff" stroke="#1c2738" stroke-width="2"/><text x="130.8" y="74.5" text-anchor="start">C13</text><circle cx="68.0" cy="224.0" r="6" fill="#fff" stroke="#1c2738" stroke-width="2"/><text x="77.0" y="241.0" text-anchor="start">C32</text><circle cx="46.0" cy="202.0" r="6" fill="#fff" stroke="#1c2738" stroke-width="2"/><text x="39.0" y="192.0" text-anchor="end">C36</text><circle cx="288.0" cy="26.0" r="6" fill="#fff" stroke="#1c2738" stroke-width="2"/><text x="288.0" y="14.0" text-anchor="middle">C97</text><rect x="193.5" y="173.5" width="13" height="13" rx="2.5" fill="#1c2738"/><text x="217.0" y="195.0">Depot</text></svg>
+      <ul class="req"><li><span>Serve all 100 customers</span><b>100</b></li><li><span>Total distance within 595.2</span><b>586.0</b></li><li><span>Reach C13 by 2485.3</span><b>2484.9</b></li><li><span>Reach C32 before C97</span></li><li><span>Vehicle 1 (blue) serves C36</span></li><li><span>Hazardous and cold goods never share a vehicle</span></li></ul>
+    </article>
+  </div>
+</section></div>
+
+<section id="results">
+  <h2>Results</h2>
+  <p class="intro">Python constraints as given, and rewritten by two language models.</p>
+  <div class="pair">
+    <article class="card">
+      <h3>Held-Out Queries</h3>
+      <p class="sub">Solved within 10 s and 180 s (%), 400 ChinaTravel queries</p>
+      <p class="row key"><span></span><i></i><span>10 s</span><span>180 s</span></p><div class="group"><h4>Original</h4><p class="row ours"><span>ViewPack</span><i><b style="width:99.61%"></b><b style="width:93.41%"></b></i><span>93.41</span><span>99.61</span></p><p class="row"><span>SyntaxBound</span><i><b style="width:99.41%"></b><b style="width:90.57%"></b></i><span>90.57</span><span>99.41</span></p><p class="row"><span>CP-SAT</span><i><b style="width:99.25%"></b><b style="width:88.5%"></b></i><span>88.50</span><span>99.25</span></p></div><div class="group"><h4>Gemma Rewrites</h4><p class="row ours"><span>ViewPack</span><i><b style="width:99.64%"></b><b style="width:94.16%"></b></i><span>94.16</span><span>99.64</span></p><p class="row"><span>SyntaxBound</span><i><b style="width:99.14%"></b><b style="width:85.89%"></b></i><span>85.89</span><span>99.14</span></p><p class="row"><span>CP-SAT</span><i><b style="width:0.75%"></b><b style="width:0.75%"></b></i><span>0.75</span><span>0.75</span></p></div><div class="group"><h4>Qwen Rewrites</h4><p class="row ours"><span>ViewPack</span><i><b style="width:99.61%"></b><b style="width:93.86%"></b></i><span>93.86</span><span>99.61</span></p><p class="row"><span>SyntaxBound</span><i><b style="width:96.93%"></b><b style="width:74.73%"></b></i><span>74.73</span><span>96.93</span></p><p class="row"><span>CP-SAT</span><i><b style="width:0.5%"></b><b style="width:0.5%"></b></i><span>0.50</span><span>0.50</span></p></div>
+      <p class="note">SyntaxBound is our local-search baseline that matches source text. <span class="nb">CP-SAT</span> reads constraints with a template parser.</p>
+    </article>
+    <article class="card">
+      <h3>From Request to Plan</h3>
+      <p class="sub">Final and environment pass rate (%), ChinaTravel</p>
+      <p class="row key"><span></span><i></i><span>Final</span><span>Env.</span></p><div class="group"><h4>Easy, 300 Requests</h4><p class="row ours"><span>ViewPack</span><i><b style="width:100.0%"></b><b style="width:98.78%"></b></i><span>98.78</span><span>100.00</span></p><p class="row"><span>Behavior Forest</span><i><b style="width:88.3%"></b><b style="width:84.95%"></b></i><span>84.95</span><span>88.30</span></p><p class="row"><span>NeSy Planning</span><i><b style="width:73.0%"></b><b style="width:61.67%"></b></i><span>61.67</span><span>73.00</span></p></div><div class="group"><h4>Medium, 150 Requests</h4><p class="row ours"><span>ViewPack</span><i><b style="width:100.0%"></b><b style="width:92.22%"></b></i><span>92.22</span><span>100.00</span></p><p class="row"><span>Behavior Forest</span><i><b style="width:87.23%"></b><b style="width:77.82%"></b></i><span>77.82</span><span>87.23</span></p><p class="row"><span>NeSy Planning</span><i><b style="width:84.67%"></b><b style="width:66.0%"></b></i><span>66.00</span><span>84.67</span></p></div><div class="group"><h4>Human, 154 Requests</h4><p class="row ours"><span>ViewPack</span><i><b style="width:100.0%"></b><b style="width:87.66%"></b></i><span>87.66</span><span>100.00</span></p><p class="row"><span>Behavior Forest</span><i><b style="width:79.97%"></b><b style="width:68.84%"></b></i><span>68.84</span><span>79.97</span></p><p class="row"><span>NeSy Planning</span><i><b style="width:61.04%"></b><b style="width:41.56%"></b></i><span>41.56</span><span>61.04</span></p></div>
+      <p class="note">Baselines as in the Behavior Forest paper. Claude Opus 5.5 translates each request for ViewPack. Half of the Human requests were used in development; on the other half ViewPack reaches 82.3%.</p>
+    </article>
+    <article class="card">
+      <h3>All Systems</h3>
+      <p class="sub">Solved (%) and mean time, 320 unseen requests</p>
+      <table class="two"><thead><tr><th></th><th scope="col">Original</th><th scope="col">Gemma<br>Rewrites</th><th scope="col">Qwen<br>Rewrites</th></tr></thead><tbody><tr class=ours><th scope="row">ViewPack</th><td><b>99.9</b><small>1.27 s</small></td><td><b>100.0</b><small>1.49 s</small></td><td><b>99.6</b><small>2.15 s</small></td></tr><tr><th scope="row">SyntaxBound</th><td><b>99.9</b><small>2.09 s</small></td><td>99.5<small>3.77 s</small></td><td>98.1<small>8.01 s</small></td></tr><tr><th scope="row">CP-SAT</th><td>99.4<small>4.72 s</small></td><td>0.3<small>179.45 s</small></td><td>0.0<small>180.00 s</small></td></tr><tr><th scope="row">CP-SAT, normalized</th><td>–<small></small></td><td>0.9<small>178.33 s</small></td><td>0.0<small>180.00 s</small></td></tr><tr><th scope="row">CP-SAT, language model</th><td>–<small></small></td><td>99.4<small>9.71 s</small></td><td>99.4<small>10.32 s</small></td></tr><tr><th scope="row">UrbanTrip</th><td>5.6<small>169.97 s</small></td><td>4.4<small>172.22 s</small></td><td>8.1<small>165.55 s</small></td></tr><tr><th scope="row">TPCAgent</th><td>1.2<small>178.85 s</small></td><td>2.2<small>178.05 s</small></td><td>0.0<small>180.00 s</small></td></tr></tbody></table>
+      <p class="note">An unsolved query counts as 180 s. Times of <span class="nb">CP-SAT</span> with a language model include the conversion of the constraints.</p>
+    </article>
+    <div class="stack">
+      <article class="card">
+        <h3>Ablation</h3>
+        <p class="sub">160 development queries with Qwen rewrites (%)</p>
+        <table class=""><thead><tr><th></th><th scope="col">Solved</th><th scope="col">In&nbsp;10&nbsp;s</th><th scope="col">Time</th></tr></thead><tbody><tr class=ours><th scope="row">ViewPack</th><td><b>100.00</b></td><td><b>98.3</b></td><td><b>1.00×</b></td></tr><tr><th scope="row">Without dataflow analysis</th><td>99.75</td><td>89.8</td><td>3.86×</td></tr><tr><th scope="row">Without normalization and distance</th><td>99.62</td><td>92.6</td><td>2.46×</td></tr><tr><th scope="row">SyntaxBound</th><td>98.75</td><td>85.4</td><td>6.63×</td></tr></tbody></table>
+      </article>
+      <article class="card">
+        <h3>Vehicle Routing and Job Scheduling</h3>
+        <p class="sub">Solved (%), 72 held-out queries each</p>
+        <table class="four"><thead><tr><th rowspan="2"></th><th scope="colgroup" colspan="2">Routing</th><th scope="colgroup" colspan="2">Scheduling</th></tr><tr><th scope="col">Original</th><th scope="col">Rewrites</th><th scope="col">Original</th><th scope="col">Rewrites</th></tr></thead><tbody><tr class=ours><th scope="row">ViewPack</th><td><b>84.7</b></td><td><b>83.8</b></td><td>99.5</td><td><b>99.5</b></td></tr><tr><th scope="row">SyntaxBound</th><td>79.6</td><td>82.9</td><td><b>100.0</b></td><td>95.4</td></tr><tr><th scope="row">Solver, template parser</th><td>69.4</td><td>17.1</td><td>53.7</td><td>1.4</td></tr><tr><th scope="row">Solver, true constraints</th><td colspan="2">69.0</td><td colspan="2">53.2</td></tr></tbody></table>
+        <p class="note">The same 12 ViewPack modules, unchanged. The solver is OR-Tools for routing and <span class="nb">CP-SAT</span> for scheduling.</p>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <h2>Scale and Other Domains</h2>
-    <figure>
-      <div class="card">
-        <img class="wide" src="img/scaling.svg" width="503" height="120" loading="lazy" alt="Three plots: median time against catalog size, solve rate on rare-tuple queries against catalog size, and solve rate against trip length, for ViewPack and its baselines.">
-        <div class="split" aria-hidden="true"><span class="pane" style="--w:166;--x:0;--full:502.6;--h:120"><img src="img/scaling.svg" alt="" loading="lazy"></span><span class="pane" style="--w:166;--x:166.6;--full:502.6;--h:120"><img src="img/scaling.svg" alt="" loading="lazy"></span><span class="pane" style="--w:169;--x:333.6;--full:502.6;--h:120"><img src="img/scaling.svg" alt="" loading="lazy"></span></div>
-      </div>
-      <figcaption>(a) Median time on 160 development queries. (b, c) Solve rate over 3 seeds on 40 rare-tuple queries and on 40 longer trips. Legends omit repeated lines.</figcaption>
-    </figure>
-    <ul class="points three">
-      <li><h3>2.2 Million Tuples</h3>All 40 rare-tuple queries solved, at a median of at most 1.9 s.</li>
-      <li><h3>30-Day Trips</h3>94.2% solved, against 27.5% without compound moves.</li>
-      <li><h3>Routing and Scheduling</h3>The same 12 constraint modules run unchanged on vehicle routing and job scheduling.</li>
-    </ul>
-  </section>
+<div class="band"><section id="scale">
+  <h2>Scale</h2>
+  <p class="intro">Up to 2.2 million catalog tuples and 30-day trips.</p>
+  <p class="legend shared"><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#154f96" stroke-width="2.6"/></svg>ViewPack</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#7aa7dd" stroke-width="2"/></svg>ViewPack on Rewrites</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#d8644a" stroke-width="2" stroke-dasharray="6 4"/></svg>SyntaxBound</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#4a5361" stroke-width="2"/></svg>CP-SAT</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#a98bc4" stroke-width="2" stroke-dasharray="2 3.5"/></svg>Without Index</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#3f9277" stroke-width="2" stroke-dasharray="7 3 2 3"/></svg>Without Compound Moves</span></p>
+  <div class="three">
+    <article class="card"><h3>Larger Catalogs</h3><p class="sub">Median time (s), 160 development queries</p><p class="legend own"><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#154f96" stroke-width="2.6"/></svg>ViewPack</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#d8644a" stroke-width="2" stroke-dasharray="6 4"/></svg>SyntaxBound</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#4a5361" stroke-width="2"/></svg>CP-SAT</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#a98bc4" stroke-width="2" stroke-dasharray="2 3.5"/></svg>Without Index</span></p><svg class="plot" viewBox="0 0 330 216" role="img" aria-label="Median time against catalog size"><path class="grid" d="M36 182.3H286"/><text x="28" y="186.6" text-anchor="end">0.5</text><path class="grid" d="M36 133.3H286"/><text x="28" y="137.6" text-anchor="end">2</text><path class="grid" d="M36 76.5H286"/><text x="28" y="80.8" text-anchor="end">10</text><path class="grid" d="M36 19.6H286"/><text x="28" y="23.9" text-anchor="end">50</text><text x="42.0" y="208" text-anchor="middle">12K</text><text x="143.7" y="208" text-anchor="middle">111K</text><text x="216.8" y="208" text-anchor="middle">550K</text><text x="280.0" y="208" text-anchor="middle">2.2M tuples</text><path d="M42.0 156.6L143.7 131.2L216.8 92.1L280.0 45.5" fill="none" stroke="#a98bc4" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="2 3.5"/><circle cx="42.0" cy="156.6" r="2.9" fill="#a98bc4"/><circle cx="143.7" cy="131.2" r="2.9" fill="#a98bc4"/><circle cx="216.8" cy="92.1" r="2.9" fill="#a98bc4"/><circle cx="280.0" cy="45.5" r="2.9" fill="#a98bc4"/><path d="M42.0 147.0L143.7 119.2L216.8 72.5L280.0 21.2" fill="none" stroke="#d8644a" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4"/><circle cx="42.0" cy="147.0" r="2.9" fill="#d8644a"/><circle cx="143.7" cy="119.2" r="2.9" fill="#d8644a"/><circle cx="216.8" cy="72.5" r="2.9" fill="#d8644a"/><circle cx="280.0" cy="21.2" r="2.9" fill="#d8644a"/><path d="M42.0 103.6L143.7 111.2L216.8 90.3L280.0 64.4" fill="none" stroke="#4a5361" stroke-width="1.8" stroke-linejoin="round"/><circle cx="42.0" cy="103.6" r="2.9" fill="#4a5361"/><circle cx="143.7" cy="111.2" r="2.9" fill="#4a5361"/><circle cx="216.8" cy="90.3" r="2.9" fill="#4a5361"/><circle cx="280.0" cy="64.4" r="2.9" fill="#4a5361"/><path d="M42.0 166.5L143.7 162.3L216.8 156.0L280.0 134.7" fill="none" stroke="#154f96" stroke-width="2.6" stroke-linejoin="round"/><circle cx="42.0" cy="166.5" r="3.6" fill="#154f96"/><circle cx="143.7" cy="162.3" r="3.6" fill="#154f96"/><circle cx="216.8" cy="156.0" r="3.6" fill="#154f96"/><circle cx="280.0" cy="134.7" r="3.6" fill="#154f96"/><text class="end" x="289.0" y="139.0" style="fill:#154f96">1.9 s</text><text class="end" x="289.0" y="68.7" style="fill:#4a5361">14 s</text><text class="end" x="289.0" y="49.8" style="fill:#a98bc4">24 s</text><text class="end" x="289.0" y="25.5" style="fill:#d8644a">48 s</text></svg></article>
+    <article class="card"><h3>Rare Tuples</h3><p class="sub">Solved (%), 40 queries that need a rare tuple</p><p class="legend own"><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#154f96" stroke-width="2.6"/></svg>ViewPack</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#7aa7dd" stroke-width="2"/></svg>ViewPack on Rewrites</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#d8644a" stroke-width="2" stroke-dasharray="6 4"/></svg>SyntaxBound</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#4a5361" stroke-width="2"/></svg>CP-SAT</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#a98bc4" stroke-width="2" stroke-dasharray="2 3.5"/></svg>Without Index</span></p><svg class="plot" viewBox="0 0 330 216" role="img" aria-label="Solve rate on rare-tuple queries against catalog size"><path class="grid" d="M36 186.0H286"/><text x="28" y="190.3" text-anchor="end">0</text><path class="grid" d="M36 102.3H286"/><text x="28" y="106.6" text-anchor="end">50</text><path class="grid" d="M36 18.7H286"/><text x="28" y="23.0" text-anchor="end">100</text><text x="42.0" y="208" text-anchor="middle">111K</text><text x="169.7" y="208" text-anchor="middle">550K</text><text x="280.0" y="208" text-anchor="middle">2.2M tuples</text><path d="M42.0 95.4L169.7 173.5L280.0 186.0" fill="none" stroke="#a98bc4" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="2 3.5"/><circle cx="42.0" cy="95.4" r="2.9" fill="#a98bc4"/><circle cx="169.7" cy="173.5" r="2.9" fill="#a98bc4"/><circle cx="280.0" cy="186.0" r="2.9" fill="#a98bc4"/><path d="M42.0 176.2L169.7 186.0L280.0 186.0" fill="none" stroke="#d8644a" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4"/><circle cx="42.0" cy="176.2" r="2.9" fill="#d8644a"/><circle cx="169.7" cy="186.0" r="2.9" fill="#d8644a"/><circle cx="280.0" cy="186.0" r="2.9" fill="#d8644a"/><path d="M42.0 186.0L169.7 186.0L280.0 186.0" fill="none" stroke="#4a5361" stroke-width="1.8" stroke-linejoin="round"/><circle cx="42.0" cy="186.0" r="2.9" fill="#4a5361"/><circle cx="169.7" cy="186.0" r="2.9" fill="#4a5361"/><circle cx="280.0" cy="186.0" r="2.9" fill="#4a5361"/><path d="M42.0 18.7L169.7 22.9L280.0 29.9" fill="none" stroke="#7aa7dd" stroke-width="1.8" stroke-linejoin="round"/><circle cx="42.0" cy="18.7" r="2.9" fill="#7aa7dd"/><circle cx="169.7" cy="22.9" r="2.9" fill="#7aa7dd"/><circle cx="280.0" cy="29.9" r="2.9" fill="#7aa7dd"/><path d="M42.0 18.7L169.7 18.7L280.0 18.7" fill="none" stroke="#154f96" stroke-width="2.6" stroke-linejoin="round"/><circle cx="42.0" cy="18.7" r="3.6" fill="#154f96"/><circle cx="169.7" cy="18.7" r="3.6" fill="#154f96"/><circle cx="280.0" cy="18.7" r="3.6" fill="#154f96"/><text class="end" x="289.0" y="21.0" style="fill:#154f96">100</text><text class="end" x="289.0" y="39.2" style="fill:#7aa7dd">93.3</text><text class="end" x="289.0" y="190.3" style="fill:#4a5361">0</text></svg></article>
+    <article class="card"><h3>Longer Trips</h3><p class="sub">Solved (%), 40 queries</p><p class="legend own"><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#154f96" stroke-width="2.6"/></svg>ViewPack</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#d8644a" stroke-width="2" stroke-dasharray="6 4"/></svg>SyntaxBound</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#3f9277" stroke-width="2" stroke-dasharray="7 3 2 3"/></svg>Without Compound Moves</span></p><svg class="plot" viewBox="0 0 330 216" role="img" aria-label="Solve rate against trip length"><path class="grid" d="M36 186.0H286"/><text x="28" y="190.3" text-anchor="end">0</text><path class="grid" d="M36 102.3H286"/><text x="28" y="106.6" text-anchor="end">50</text><path class="grid" d="M36 18.7H286"/><text x="28" y="23.0" text-anchor="end">100</text><text x="42.0" y="208" text-anchor="middle">3</text><text x="77.3" y="208" text-anchor="middle">7</text><text x="139.0" y="208" text-anchor="middle">14</text><text x="200.7" y="208" text-anchor="middle">21</text><text x="280.0" y="208" text-anchor="middle">30 days</text><path d="M42.0 18.7L77.3 18.7L139.0 28.4L200.7 42.4L280.0 59.1" fill="none" stroke="#d8644a" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="6 4"/><circle cx="42.0" cy="18.7" r="2.9" fill="#d8644a"/><circle cx="77.3" cy="18.7" r="2.9" fill="#d8644a"/><circle cx="139.0" cy="28.4" r="2.9" fill="#d8644a"/><circle cx="200.7" cy="42.4" r="2.9" fill="#d8644a"/><circle cx="280.0" cy="59.1" r="2.9" fill="#d8644a"/><path d="M42.0 18.7L77.3 31.2L139.0 39.6L200.7 80.0L280.0 140.0" fill="none" stroke="#3f9277" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="7 3 2 3"/><circle cx="42.0" cy="18.7" r="2.9" fill="#3f9277"/><circle cx="77.3" cy="31.2" r="2.9" fill="#3f9277"/><circle cx="139.0" cy="39.6" r="2.9" fill="#3f9277"/><circle cx="200.7" cy="80.0" r="2.9" fill="#3f9277"/><circle cx="280.0" cy="140.0" r="2.9" fill="#3f9277"/><path d="M42.0 18.7L77.3 18.7L139.0 20.1L200.7 25.7L280.0 28.4" fill="none" stroke="#154f96" stroke-width="2.6" stroke-linejoin="round"/><circle cx="42.0" cy="18.7" r="3.6" fill="#154f96"/><circle cx="77.3" cy="18.7" r="3.6" fill="#154f96"/><circle cx="139.0" cy="20.1" r="3.6" fill="#154f96"/><circle cx="200.7" cy="25.7" r="3.6" fill="#154f96"/><circle cx="280.0" cy="28.4" r="3.6" fill="#154f96"/><text class="end" x="289.0" y="32.7" style="fill:#154f96">94.2</text><text class="end" x="289.0" y="63.4" style="fill:#d8644a">75.8</text><text class="end" x="289.0" y="144.3" style="fill:#3f9277">27.5</text></svg></article>
+  </div>
+  <p class="note center"><span class="nb">CP-SAT</span> keeps 20 rows per venue table for Larger Catalogs and 50 for Rare Tuples.</p>
+</section></div>
 
-  <section>
-    <h2>Citation</h2>
-    <pre class="cite">@misc{luo2026viewpack,
+<section id="citation">
+  <h2>Citation</h2>
+  <pre class="cite">@misc{luo2026viewpack,
   title  = {ViewPack: Robust Execution of Package Queries with Imperative UDF Constraints},
   author = {Luo, Haoran and Zhang, Chen Jason and Song, Yuanfeng and Shao, Qi and Wong, Raymond Chi-Wing},
   year   = {2026},
   url    = {https://viewpack.github.io}
 }</pre>
-  </section>
-</main>
+  <p class="note center">Travel request from ChinaTravel (CC BY 4.0). Routing instance C206 by Solomon.</p>
+</section>
 
+<script>
+new IntersectionObserver(function (e) { document.body.classList.toggle('scrolled', !e[0].isIntersecting); }).observe(document.getElementById('top'));
+</script>
 </body>
 </html>

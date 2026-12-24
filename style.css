@@ -18,9 +18,12 @@ sup { font-size: .68em; line-height: 0; vertical-align: .45em; }
 .authors span { white-space: nowrap; }
 .affil { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--soft); text-wrap: balance; }
 .affil span { display: inline-block; margin: 0 5px; }
+.venue { margin-top: 14px; font-size: 16px; font-weight: 600; color: var(--blue); }
 .links { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 600; }
 .btn.dark { background: #353e4c; }
+a.btn { text-decoration: none; }
+a.btn:hover { filter: brightness(1.15); }
 .btn svg { width: 18px; height: 18px; fill: currentColor; }
 .soon { margin-top: 7px; font-size: 14px; color: var(--soft); }
 
@@ -28,7 +31,7 @@ section { max-width: 1120px; margin: 0 auto; padding: 48px 16px; }
 header + section { padding-top: 28px; }
 .band { background: var(--band); }
 .lead { max-width: 740px; margin: 0 auto 22px; padding: 0 4px; font-size: 17px; line-height: 1.5; text-align: center; text-wrap: balance; }
-h2 { font-size: 26px; line-height: 1.25; font-weight: 700; text-align: center; }
+h2 { font-size: 26px; line-height: 1.25; font-weight: 700; text-align: center; text-wrap: balance; }
 .intro { margin: 4px 0 20px; color: var(--soft); text-align: center; text-wrap: balance; }
 h3 { font-size: 17px; line-height: 1.35; font-weight: 700; text-wrap: balance; }
 h4 { font-size: 14px; line-height: 1.4; font-weight: 600; }
@@ -48,6 +51,29 @@ picture img { width: 100%; height: auto; }
 .points h3 { margin-bottom: 2px; color: var(--blue); }
 
 .pair, .stack, .three { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+
+/* Method */
+.forms { display: grid; gap: 14px; }
+.forms figure { display: flex; flex-direction: column; margin: 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; box-shadow: 0 1px 2px rgba(28, 39, 56, .03), 0 12px 28px -20px rgba(28, 39, 56, .2); }
+.forms figcaption { margin: 0; padding: 12px 16px 0; font-size: 17px; font-weight: 700; color: var(--ink); text-align: left; }
+.forms pre { padding: 8px 16px 13px; font: 13.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; }
+.forms pre b { color: var(--blue); font-weight: 600; }
+.forms mark { padding: 1px 3px; border-radius: 4px; background: var(--tint); color: var(--blue); font-weight: 600; }
+.forms ul { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; margin-top: auto; padding: 10px 16px 12px; border-top: 1px solid var(--line); font-size: 14px; }
+.forms li { display: flex; align-items: center; gap: 7px; }
+.forms .ours { font-weight: 700; color: var(--blue); }
+.m { flex: none; width: 18px; height: 18px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.m.y { stroke: var(--blue); }
+.m.w { stroke: #7a8798; }
+.m.n { stroke: var(--bad); }
+.m.x { stroke: #9aa5b5; }
+.legend.marks { margin: 16px 0 0; }
+.legend.marks svg { width: 17px; height: 17px; }
+
+/* Numbers */
+.trust { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; margin-top: 16px; }
+.trust b { display: block; font-size: 25px; line-height: 1.25; font-weight: 700; color: var(--blue); }
+.trust p { font-size: 14px; line-height: 1.45; text-wrap: pretty; }
 
 /* Trip */
 #trip, #repair { margin-bottom: 16px; }
@@ -256,7 +282,9 @@ small { display: block; font-size: 12.5px; font-weight: 400; color: var(--soft);
   .lead { font-size: 19px; }
   h2 { font-size: 31px; }
   .intro { margin-bottom: 26px; font-size: 17px; }
-  .points { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .points, .trust { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .trust { margin-top: 24px; }
+  .forms { grid-template-columns: repeat(3, 1fr); gap: 24px; }
   #trip, #results > .card { margin-bottom: 24px; }
   .tripgrid { grid-template-columns: minmax(0, 1fr) minmax(0, .96fr) minmax(0, 1.42fr); gap: 22px 34px; }
   .treq { grid-column: auto; display: block; padding: 0 0 0 34px; border-top: 0; border-left: 1px solid var(--line); align-self: start; }

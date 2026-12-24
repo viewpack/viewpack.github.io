@@ -14,18 +14,19 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/exo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=61e511f6">
+<link rel="stylesheet" href="style.css?v=e3ccf93f">
 </head>
 <body>
 
-<nav aria-label="Sections"><a href="#top"><b>ViewPack</b></a><a href="#examples">Examples</a><a href="#results">Results</a><a href="#scale">Scale</a><a href="#citation">Citation</a></nav>
+<nav aria-label="Sections"><a href="#top"><b>ViewPack</b></a><a href="#method">Method</a><a href="#examples">Examples</a><a href="#results">Results</a><a href="#scale">Scale</a><a href="#citation">Citation</a></nav>
 
 <header id="top">
   <h1><b>ViewPack</b>: Robust Execution of Package Queries with Imperative UDF Constraints</h1>
   <p class="authors"><span>Haoran Luo<sup>1</sup>,</span> <span>Chen Jason Zhang<sup>1</sup>,</span> <span>Yuanfeng Song<sup>2</sup>,</span> <span>Qi Shao<sup>3</sup>,</span> <span>Raymond Chi-Wing Wong<sup>4</sup></span></p>
   <p class="affil"><span><sup>1</sup>The Hong Kong Polytechnic University</span> <span><sup>2</sup>ByteDance</span> <span><sup>3</sup>University of Liverpool</span> <span><sup>4</sup>The Hong Kong University of Science and Technology</span></p>
-  <p class="links"><span class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-6a3 3 0 0 0-3 1.5A3 3 0 0 0 9 4H3v15h6a2 2 0 0 1 2 2h2a2 2 0 0 1 2-2h6V4zM11 18.3a4 4 0 0 0-2-.5H5V6h4a2 2 0 0 1 2 2v10.3zm8-.5h-4a4 4 0 0 0-2 .5V8a2 2 0 0 1 2-2h4v11.8z"/></svg>Paper</span><span class="btn dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code</span></p>
-  <p class="soon">Coming soon</p>
+  <p class="venue">Submitted to VLDB 2027</p>
+  <p class="links"><span class="btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-6a3 3 0 0 0-3 1.5A3 3 0 0 0 9 4H3v15h6a2 2 0 0 1 2 2h2a2 2 0 0 1 2-2h6V4zM11 18.3a4 4 0 0 0-2-.5H5V6h4a2 2 0 0 1 2 2v10.3zm8-.5h-4a4 4 0 0 0-2 .5V8a2 2 0 0 1 2-2h4v11.8z"/></svg>Paper</span><a class="btn dark" href="https://github.com/viewpack/ViewPack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code</a></p>
+  <p class="soon">Paper coming soon</p>
 </header>
 
 <section>
@@ -45,7 +46,25 @@
   </ul>
 </section>
 
-<div class="band"><section id="examples">
+<div class="band"><section id="method">
+  <h2>One Requirement, Three Programs</h2>
+  <p class="intro">“No taxi in the city!” as three equivalent Python functions</p>
+  <div class="forms"><figure><figcaption>Set</figcaption><pre>S = set()
+<b>for</b> a <b>in</b> acts:
+  S.add(a.mode)
+ok = <b>not</b> {<mark>'taxi'</mark>} &amp; S</pre><ul><li class=ours><svg class="m y" viewBox="0 0 19 19" role="img" aria-label="Handled"><path d="M4 9l4 4 7-8"/></svg>ViewPack</li><li><svg class="m y" viewBox="0 0 19 19" role="img" aria-label="Handled"><path d="M4 9l4 4 7-8"/></svg>SyntaxBound</li><li><svg class="m y" viewBox="0 0 19 19" role="img" aria-label="Handled"><path d="M4 9l4 4 7-8"/></svg>CP-SAT</li><li><svg class="m x" viewBox="0 0 19 19" role="img" aria-label="Not expressible"><path d="M5 9.5h9"/></svg>PaQL</li></ul></figure><figure><figcaption>Loop With Flag</figcaption><pre>ok = True
+<b>for</b> a <b>in</b> acts:
+  m = a.mode
+  <b>if</b> m == <mark>'taxi'</mark>:
+    ok = False</pre><ul><li class=ours><svg class="m y" viewBox="0 0 19 19" role="img" aria-label="Handled"><path d="M4 9l4 4 7-8"/></svg>ViewPack</li><li><svg class="m w" viewBox="0 0 19 19" role="img" aria-label="Loses search guidance"><path d="M3 10c2-4 5-4 6.5 -1s4.5 3 6.5 -1"/></svg>SyntaxBound</li><li><svg class="m n" viewBox="0 0 19 19" role="img" aria-label="Rejected"><path d="M5 5l9 9M14 5l-9 9"/></svg>CP-SAT</li><li><svg class="m x" viewBox="0 0 19 19" role="img" aria-label="Not expressible"><path d="M5 9.5h9"/></svg>PaQL</li></ul></figure><figure><figcaption>Nested Loops</figcaption><pre>ok = True
+<b>for</b> d <b>in</b> days:
+  <b>for</b> a <b>in</b> d:
+    <b>if</b> a.mode == <mark>'taxi'</mark>:
+      ok = False</pre><ul><li class=ours><svg class="m y" viewBox="0 0 19 19" role="img" aria-label="Handled"><path d="M4 9l4 4 7-8"/></svg>ViewPack</li><li><svg class="m w" viewBox="0 0 19 19" role="img" aria-label="Loses search guidance"><path d="M3 10c2-4 5-4 6.5 -1s4.5 3 6.5 -1"/></svg>SyntaxBound</li><li><svg class="m n" viewBox="0 0 19 19" role="img" aria-label="Rejected"><path d="M5 5l9 9M14 5l-9 9"/></svg>CP-SAT</li><li><svg class="m x" viewBox="0 0 19 19" role="img" aria-label="Not expressible"><path d="M5 9.5h9"/></svg>PaQL</li></ul></figure></div>
+  <p class="legend marks"><span><svg class="m y" viewBox="0 0 19 19" role="img" aria-label="Handled"><path d="M4 9l4 4 7-8"/></svg>Handled</span><span><svg class="m w" viewBox="0 0 19 19" role="img" aria-label="Loses search guidance"><path d="M3 10c2-4 5-4 6.5 -1s4.5 3 6.5 -1"/></svg>Loses search guidance</span><span><svg class="m n" viewBox="0 0 19 19" role="img" aria-label="Rejected"><path d="M5 5l9 9M14 5l-9 9"/></svg>Rejected</span><span><svg class="m x" viewBox="0 0 19 19" role="img" aria-label="Not expressible"><path d="M5 9.5h9"/></svg>Not expressible</span></p>
+</section></div>
+
+<section id="examples">
   <h2>Examples</h2>
   <p class="intro">Two plans from the held-out tests. Each one passes every check.</p>
   <article class="card" id="trip">
@@ -71,9 +90,9 @@
       </div>
     </div>
   </article>
-</section></div>
+</section>
 
-<section id="results">
+<div class="band"><section id="results">
   <h2>Results</h2>
   <p class="intro">Python constraints as given, and rewritten by two language models.</p>
   <article class="card">
@@ -108,9 +127,10 @@
       <p class="note">The same 12 ViewPack modules, unchanged. The solver is OR-Tools for routing and <span class="nb">CP-SAT</span> for scheduling.</p>
     </article>
   </div>
-</section>
+  <ul class="card trust"><li><b>0</b><p>mismatches with Python in more than 1.8 million constraint checks</p></li><li><b>12,330</b><p>plans reported as solved, all accepted by the official evaluator</p></li><li><b>0</b><p>false solutions in 1,920 runs on unsatisfiable requests</p></li><li><b>20.1×</b><p>faster than recomputation when one day of a 30-day trip changes</p></li></ul>
+</section></div>
 
-<div class="band"><section id="scale">
+<section id="scale">
   <h2>Scale</h2>
   <p class="intro">Up to 2.2 million catalog tuples and 30-day trips.</p>
   <p class="legend shared"><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#154f96" stroke-width="2.6"/></svg>ViewPack</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#154f96" stroke-width="2.6" stroke-dasharray="7 4"/></svg>ViewPack on Rewrites</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#d9623f" stroke-width="2"/></svg>SyntaxBound</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#4a5361" stroke-width="2"/></svg>CP-SAT</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#8e6bc4" stroke-width="2" stroke-dasharray="2 4"/></svg>Without Index</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#2f9474" stroke-width="2" stroke-dasharray="8 3 2 3"/></svg>Without Compound Moves</span></p>
@@ -120,18 +140,19 @@
     <article class="card"><h3>Longer Trips</h3><p class="sub">Solved (%), 40 queries</p><p class="legend own"><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#154f96" stroke-width="2.6"/></svg>ViewPack</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#d9623f" stroke-width="2"/></svg>SyntaxBound</span><span><svg viewBox="0 0 26 8" aria-hidden="true"><path d="M0 4H26" stroke="#2f9474" stroke-width="2" stroke-dasharray="8 3 2 3"/></svg>Without Compound Moves</span></p><svg class="plot" viewBox="0 0 330 216" tabindex="0" role="img" aria-label="Solve rate against trip length" data-y="12,186" data-tip='[[42.0,"3 days",[["vp","100.0%"],["sb","100.0%"],["mv","100.0%"]]],[77.3,"7 days",[["vp","100.0%"],["sb","100.0%"],["mv","92.5%"]]],[139.0,"14 days",[["vp","99.2%"],["sb","94.2%"],["mv","87.5%"]]],[200.7,"21 days",[["vp","95.8%"],["sb","85.8%"],["mv","63.3%"]]],[280.0,"30 days",[["vp","94.2%"],["sb","75.8%"],["mv","27.5%"]]]]'><path class="grid" d="M36 186.0H286"/><text x="28" y="190.3" text-anchor="end">0</text><path class="grid" d="M36 102.3H286"/><text x="28" y="106.6" text-anchor="end">50</text><path class="grid" d="M36 18.7H286"/><text x="28" y="23.0" text-anchor="end">100</text><text x="42.0" y="208" text-anchor="middle">3</text><text x="77.3" y="208" text-anchor="middle">7</text><text x="139.0" y="208" text-anchor="middle">14</text><text x="200.7" y="208" text-anchor="middle">21</text><text x="280.0" y="208" text-anchor="middle">30 days</text><path class="line" d="M42.0 18.7L77.3 18.7L139.0 28.4L200.7 42.4L280.0 59.1" stroke="#d9623f" stroke-width="2"/><circle class="dot" cx="42.0" cy="18.7" r="4" fill="#d9623f"/><circle class="dot" cx="77.3" cy="18.7" r="4" fill="#d9623f"/><circle class="dot" cx="139.0" cy="28.4" r="4" fill="#d9623f"/><circle class="dot" cx="200.7" cy="42.4" r="4" fill="#d9623f"/><circle class="dot" cx="280.0" cy="59.1" r="4" fill="#d9623f"/><path class="line" d="M42.0 18.7L77.3 31.2L139.0 39.6L200.7 80.0L280.0 140.0" stroke="#2f9474" stroke-width="2" stroke-dasharray="8 3 2 3"/><circle class="dot" cx="42.0" cy="18.7" r="4" fill="#2f9474"/><circle class="dot" cx="77.3" cy="31.2" r="4" fill="#2f9474"/><circle class="dot" cx="139.0" cy="39.6" r="4" fill="#2f9474"/><circle class="dot" cx="200.7" cy="80.0" r="4" fill="#2f9474"/><circle class="dot" cx="280.0" cy="140.0" r="4" fill="#2f9474"/><path class="line" d="M42.0 18.7L77.3 18.7L139.0 20.1L200.7 25.7L280.0 28.4" stroke="#154f96" stroke-width="2.6"/><circle class="dot" cx="42.0" cy="18.7" r="4" fill="#154f96"/><circle class="dot" cx="77.3" cy="18.7" r="4" fill="#154f96"/><circle class="dot" cx="139.0" cy="20.1" r="4" fill="#154f96"/><circle class="dot" cx="200.7" cy="25.7" r="4" fill="#154f96"/><circle class="dot" cx="280.0" cy="28.4" r="4" fill="#154f96"/><text class="end" x="290.0" y="32.7">94.2</text><text class="end" x="290.0" y="63.4">75.8</text><text class="end" x="290.0" y="144.3">27.5</text></svg></article>
   </div>
   <p class="note center"><span class="nb">CP-SAT</span> keeps 20 rows per venue table for Larger Catalogs and 50 for Rare Tuples.</p>
-</section></div>
+</section>
 
-<section id="citation">
+<div class="band"><section id="citation">
   <h2>Citation</h2>
   <pre class="cite">@misc{luo2026viewpack,
   title  = {ViewPack: Robust Execution of Package Queries with Imperative UDF Constraints},
   author = {Luo, Haoran and Zhang, Chen Jason and Song, Yuanfeng and Shao, Qi and Wong, Raymond Chi-Wing},
+  note   = {Submitted to VLDB 2027},
   year   = {2026},
   url    = {https://viewpack.github.io}
 }</pre>
   <p class="note center">Travel request and metro map data from ChinaTravel (CC BY 4.0). Routing instance RC204 by Solomon.</p>
-</section>
+</section></div>
 
 <div class="tip" hidden></div>
 <script src="page.js?v=719a490e"></script>

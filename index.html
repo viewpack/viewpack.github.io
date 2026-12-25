@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ViewPack: Robust Execution of Package Queries with Imperative UDF Constraints</title>
-<meta name="description" content="ViewPack answers ordered package queries, such as trips and vehicle routes, whose constraints are Python functions.">
+<meta name="description" content="ViewPack is a domain-independent engine for ordered package queries, such as trips, vehicle routes, and job schedules, with imperative UDF constraints.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ViewPack">
 <meta property="og:description" content="Robust Execution of Package Queries with Imperative UDF Constraints">
@@ -30,7 +30,7 @@
 </header>
 
 <section>
-  <p class="lead">ViewPack answers queries that select and order catalog tuples, such as trips and vehicle routes, under constraints written as Python functions.</p>
+  <p class="lead">ViewPack is a domain-independent engine for queries that select and order catalog tuples, such as trips, vehicle routes, and job schedules, under constraints written as imperative functions.</p>
   <figure>
     <picture class="card">
       <source media="(max-width: 639px)" srcset="img/method-phone.svg" width="205" height="493">
@@ -41,8 +41,8 @@
   <ul class="points">
     <li><h3>Dataflow Analysis</h3>Finds the constants and comparisons of each function, whatever its loops, flags, and statement order.</li>
     <li><h3>Branch Distance</h3>Measures how far a failed constraint is from passing, and ranks the candidate edits by it.</li>
-    <li><h3>Partitioned Maintenance</h3>Recomputes only the days that an edit affects, and agrees exactly with the Python interpreter.</li>
-    <li><h3>Compound Moves</h3>Edit several days at once when no single edit helps.</li>
+    <li><h3>Partitioned Maintenance</h3>Recomputes only the partitions that an edit affects, such as days or vehicles, and agrees exactly with the Python interpreter.</li>
+    <li><h3>Compound Moves</h3>Combines edits across several partitions when single edits stall.</li>
   </ul>
 </section>
 
@@ -127,7 +127,7 @@ ok = <b>not</b> {<mark>'taxi'</mark>} &amp; S</pre><ul><li class=ours><svg class
       <p class="note">The same 12 ViewPack modules, unchanged. The solver is OR-Tools for routing and <span class="nb">CP-SAT</span> for scheduling.</p>
     </article>
   </div>
-  <ul class="card trust"><li><b>0</b><p>mismatches with Python in more than 1.8 million constraint checks</p></li><li><b>12,330</b><p>plans reported as solved, all accepted by the official evaluator</p></li><li><b>0</b><p>false solutions in 1,920 runs on unsatisfiable requests</p></li><li><b>20.1×</b><p>faster than recomputation when one day of a 30-day trip changes</p></li></ul>
+  <ul class="card trust"><li><b>0</b><p>mismatches with Python in more than 958 million constraint checks</p></li><li><b>12,330</b><p>plans reported as solved, all accepted by the official evaluator</p></li><li><b>0</b><p>false solutions in 1,920 runs on unsatisfiable requests</p></li><li><b>20.1×</b><p>faster than recomputation when one day of a 30-day trip changes</p></li></ul>
 </section></div>
 
 <section id="scale">
